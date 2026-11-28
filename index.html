@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор зелёного кофе</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Victor+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="df-widget">
+    <div class="df-container">
+
+      <header class="df-header">
+        <h1>Калькулятор зелёного кофе</h1>
+      </header>
+
+      <main class="df-panel">
+
+        <section class="df-step">
+          <div class="df-step-header">
+            <span>01</span>
+            <span id="df-rate-label">Курс: загрузка…</span>
+          </div>
+
+          <div class="df-input-group">
+            <input
+              id="df-price-usd"
+              class="df-input"
+              type="number"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0"
+            >
+            <span class="df-input-suffix">USD / кг</span>
+          </div>
+
+          <p class="df-explanation">
+            Введите стоимость зелёного кофе за один килограмм в долларах.
+          </p>
+        </section>
+
+        <section class="df-step">
+          <div class="df-step-header">
+            <span>02</span>
+            <span>Потери при обжарке</span>
+          </div>
+
+          <div class="df-slider-row">
+            <span id="df-roast-val" class="df-slider-val">17%</span>
+          </div>
+
+          <input
+            id="df-roast-slider"
+            class="df-range"
+            type="range"
+            min="10"
+            max="25"
+            step="1"
+            value="17"
+          >
+
+          <p class="df-explanation">
+            Выберите ожидаемые потери веса при обжарке.
+          </p>
+        </section>
+
+        <section class="df-step">
+          <div class="df-step-header">
+            <span>03</span>
+            <span>Нужный вес после обжарки</span>
+          </div>
+
+          <div class="df-input-group">
+            <input
+              id="df-target-weight"
+              class="df-input"
+              type="number"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0"
+            >
+            <span class="df-input-suffix" id="df-weight-suffix">гр</span>
+          </div>
+
+          <div class="df-toggle">
+            <button class="df-toggle-btn active" type="button" data-unit="гр">ГРАММЫ</button>
+            <button class="df-toggle-btn" type="button" data-unit="кг">КИЛОГРАММЫ</button>
+          </div>
+        </section>
+
+        <section class="df-step df-result-step">
+          <div class="df-result-label">Нужно зелёного кофе</div>
+          <div id="df-out-weight" class="df-result-big accent">0 ГР</div>
+
+          <div class="df-divider-inner"></div>
+
+          <div class="df-result-label">Примерная стоимость</div>
+          <div id="df-out-cost" class="df-result-big">0 ₽</div>
+
+          <p class="df-note">
+            Расчёт ориентировочный: учитываются только потери массы при обжарке.
+          </p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
